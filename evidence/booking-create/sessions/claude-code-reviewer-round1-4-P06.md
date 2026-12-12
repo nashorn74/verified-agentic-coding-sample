@@ -1,5 +1,5 @@
 <!--
-Claude Code session transcript (reviewer), exported with /export after PR #2. Covers P06 and P06 attempts 2, 3 and 4.
+Claude Code session transcript (reviewer), exported with /export after PR #2. Contains only the P06 attempt 4 prompt and its run; the exports of P06 and attempts 2 and 3 were not kept.
 Tool calls and outputs are collapsed in this export ("ctrl+o to expand").
 Full commands and outputs are in evidence/booking-create/P06.md and P06-attempt-02.md to P06-attempt-04.md.
 Removed: home directory path (replaced with ~) and any login-expiry notice. Nothing else was edited.
