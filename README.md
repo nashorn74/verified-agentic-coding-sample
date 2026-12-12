@@ -16,6 +16,8 @@ docker compose up --build --wait
 
 Open [the health page](http://localhost:5173). To query the backend directly, run `curl --fail http://localhost:8000/api/health`.
 
+To run a second checkout alongside the first, set `BACKEND_PORT` and `FRONTEND_PORT` in the second checkout's `.env` to unused ports and use those ports in the URLs above. If the checkouts have the same directory name, also set a distinct `COMPOSE_PROJECT_NAME` in the second checkout.
+
 Run both test suites while the stack is up. The backend command applies migrations to the Compose PostgreSQL database before running pytest. The frontend command type-checks before running Vitest.
 
 ```sh
