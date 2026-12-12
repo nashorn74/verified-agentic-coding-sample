@@ -1,0 +1,79 @@
+# Decisions: starter, review round 1
+
+- Review: reviews/starter/round-1.md
+- Reviewed commit: 045cd2e
+- Reviewer: Claude Code
+- Decided by: Kumho Jeong (developer)
+
+## Summary
+
+| ID | Validity | Action |
+|---|---|---|
+| STARTER-001 | valid | fix-now |
+| STARTER-002 | valid | fix-now |
+| STARTER-003 | valid | defer |
+| STARTER-004 | valid | fix-now |
+| STARTER-005 | valid | fix-now |
+
+## STARTER-001: README test commands test a stale image
+
+- Validity: valid
+- Action: fix-now
+- Evidence: evidence/starter/P04.md. The reviewer broke App.tsx on purpose,
+  and the README test command still passed until the images were rebuilt
+  with --build. The finding is executed, not inferred.
+- Reason: The starter project is what readers edit throughout the book. If
+  the documented test command keeps testing the last build, readers get
+  false passes from the first chapter. This must be fixed before anything
+  is built on top of it.
+- Verified by: To be confirmed in P11 by repeating the reviewer's check, and
+  by the round 2 review.
+
+## STARTER-002: Local commands skip migrations and the type check
+
+- Validity: valid
+- Action: fix-now
+- Evidence: reviews/starter/round-1.md. CI runs `alembic upgrade head` and
+  `tsc --noEmit`; the README commands run neither, so a type error passes
+  `npm test` locally.
+- Reason: The starter promises that a reader's local run matches CI. The fix
+  is small: make the local commands do the same steps.
+- Verified by: To be confirmed in P11 with a type error that now fails
+  locally, and by the round 2 review.
+
+## STARTER-003: CI does not build the Dockerfiles or run Compose
+
+- Validity: valid
+- Action: defer
+- Evidence: reviews/starter/round-1.md. The workflow runs the test suites
+  directly and never exercises the README path.
+- Reason: P03 kept CI to one minimal workflow on purpose, so that each later
+  check is added visibly in its own step. A Compose smoke test is a good
+  candidate for one of those later steps. Deferred, not dismissed.
+- Verified by: Not applicable. Revisit when CI is extended.
+
+## STARTER-004: Fixed host ports block a second checkout
+
+- Validity: valid
+- Action: fix-now
+- Evidence: reviews/starter/round-1.md. Ports 8000 and 5173 are fixed in
+  compose.yaml, so two checkouts cannot run their stacks at the same time.
+- Reason: The method in this book recommends reviewing in a separate
+  checkout on the same machine, so this conflicts with the workflow the
+  starter is meant to support. Making the ports configurable through
+  environment variables with the current values as defaults is a small
+  change.
+- Verified by: To be confirmed in P11 by starting two stacks on different
+  ports, and by the round 2 review.
+
+## STARTER-005: Conventions misdescribe where images are pinned
+
+- Validity: valid
+- Action: fix-now (documentation only)
+- Evidence: reviews/starter/round-1.md. docs/conventions.md says Compose pins
+  three images by digest; only one is pinned in compose.yaml, and the other
+  two are pinned in the Dockerfiles.
+- Reason: All three images are pinned, so the code is correct. The
+  documentation is not. Correct the conventions text; do not change the
+  pinning.
+- Verified by: Round 2 review.
