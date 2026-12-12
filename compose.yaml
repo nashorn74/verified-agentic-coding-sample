@@ -12,6 +12,8 @@ services:
 
   backend:
     build: ./backend
+    volumes:
+      - ./backend:/app
     env_file: .env
     environment:
       POSTGRES_HOST: db
@@ -28,6 +30,11 @@ services:
 
   frontend:
     build: ./frontend
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/tsconfig.json:/app/tsconfig.json
+      - ./frontend/vite.config.ts:/app/vite.config.ts
     environment:
       BACKEND_URL: http://backend:8000
     ports:

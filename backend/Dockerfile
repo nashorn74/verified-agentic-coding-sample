@@ -5,4 +5,4 @@ COPY requirements.txt .
 RUN python -m pip install --disable-pip-version-check --no-cache-dir -r requirements.txt
 COPY . .
 
-CMD ["sh", "-ec", "alembic upgrade head && exec uvicorn app.main:create_app --factory --host 0.0.0.0"]
+CMD ["sh", "-ec", "alembic upgrade head && exec uvicorn app.main:create_app --factory --host 0.0.0.0 --reload"]
