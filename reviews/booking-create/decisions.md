@@ -61,3 +61,24 @@ The reviewer did not read evidence/booking-create/ in round 1, as
 instructed, so it did not check that the builder's P07 record shows the
 overlap test failing with the protection removed (required by SPEC-001).
 Round 2 checks it.
+
+
+## Builder report from P12: timing dependence of the REQ-05 test
+
+- Reported by: builder, P12 (evidence/booking-create/P12.md).
+- Report: The REQ-05 test synchronizes two independent database
+  connections, but a broken check-then-insert implementation can still pass
+  if the two requests happen to be handled one after the other. A
+  deterministic test would need a test-only barrier between the overlap
+  read and the insert.
+- Decision: Accept the limitation. No barrier, no retries.
+- Reason: The test runs 50 rounds. With the overlap protection removed, it
+  failed in the first round in P07, and in the first round in all 10 runs
+  the reviewer made in P09. A barrier would put test-only code into the
+  booking insert path. The guarantee itself comes from the database
+  exclusion constraint, which the test exercises; the test is evidence for
+  that guarantee, not the guarantee.
+- Recorded limitation: a passing REQ-05 test makes a race very unlikely but
+  does not prove it impossible. If the test ever fails intermittently in
+  CI, treat it as a real race, not as flakiness.
+- Verified by: Round 2 review.
