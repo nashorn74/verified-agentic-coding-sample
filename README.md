@@ -16,11 +16,11 @@ docker compose up --build --wait
 
 Open [the health page](http://localhost:5173). To query the backend directly, run `curl --fail http://localhost:8000/api/health`.
 
-Run both test suites while the stack is up. The backend test uses the Compose PostgreSQL database.
+Run both test suites while the stack is up. The backend command applies migrations to the Compose PostgreSQL database before running pytest. The frontend command type-checks before running Vitest.
 
 ```sh
-docker compose run --rm backend python -m pytest
-docker compose run --rm --no-deps frontend npm test
+docker compose run --rm backend sh -ec 'python -m alembic upgrade head && python -m pytest'
+docker compose run --rm --no-deps frontend sh -ec 'npm exec -- tsc --noEmit && npm test'
 ```
 
 Stop the stack with `docker compose down`.
