@@ -131,7 +131,7 @@ async def create_booking(resource_id: str, request: Request, session: DatabaseSe
         body = json.loads(
             await request.body(), parse_int=Decimal, parse_constant=reject_non_json_constant
         )
-    except ValueError:
+    except (ValueError, RecursionError):
         return error(400, "invalid_request")
     if not isinstance(body, dict):
         return error(400, "invalid_request")
