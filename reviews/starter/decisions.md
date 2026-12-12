@@ -77,3 +77,30 @@
   documentation is not. Correct the conventions text; do not change the
   pinning.
 - Verified by: Round 2 review.
+
+## Round 2
+
+- Review: reviews/starter/round-2.md
+- Reviewed commit: d6c9841
+- Result: STARTER-001, 002, 004, and 005 resolved. STARTER-003 stays deferred.
+
+### STARTER-006: Frontend bind mounts leave out package.json and package-lock.json
+
+- Validity: valid
+- Action: fix-now (documentation only)
+- Evidence: evidence/starter/P13.md. A failing change to the test script
+  still passed the README command until the images were rebuilt with
+  --build. Introduced by e4fa358, the fix for STARTER-001.
+- Reason: Mounting package.json would not solve this. Dependencies are
+  installed in the image's node_modules, so adding or changing a dependency
+  needs a rebuild anyway. Rebuilding after a dependency change is a normal
+  limit of a development container. The right fix is to tell readers when
+  to rebuild, not to change the Compose setup again and risk another round.
+- Verified by: Developer review of the README change. No round 3 review:
+  the change is documentation only and touches no code or configuration.
+
+### Stopping decision
+
+The repair loop stops after this documentation fix. The remaining finding
+is resolved by documentation, and a further Compose change would add risk
+to a starter project without changing what readers can do.
