@@ -80,8 +80,15 @@ def reject_non_json_constant(value: str) -> None:
 
 def save_booking(session: Session, booking: Booking) -> JSONResponse:
     body = booking_body(booking)
-    session.add(booking)
     try:
+        # Concurrent plain inserts can deadlock inside the exclusion check.
+        # Serialize writes to this resource until the insert commits or rolls back.
+        session.execute(
+            select(Resource.id)
+            .where(Resource.id == booking.resource_id)
+            .with_for_update(key_share=True)
+        )
+        session.add(booking)
         session.commit()
     except IntegrityError as exc:
         session.rollback()
