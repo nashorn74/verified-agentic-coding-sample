@@ -53,7 +53,17 @@ Keep secrets and personal data out of the repository. Configuration comes from e
 
 ### Dependency versions
 
-The builder records the actual installed versions here. No project dependencies are installed for the starter.
+The versions below were verified in the starter containers. The full Python package set is pinned in `backend/requirements.txt`, and the frontend packages are locked in `frontend/package-lock.json`. Compose pins the three base images by digest.
+
+| Area | Installed versions |
+| --- | --- |
+| Backend runtime | Python 3.15.2, pip 26.2.2 |
+| Backend packages | FastAPI 0.168.0, SQLAlchemy 2.1.10, Alembic 1.20.1, Psycopg and psycopg-binary 3.3.10, Uvicorn 0.56.0 |
+| Backend tests | pytest 9.2.0, HTTPX2 2.18.1 |
+| Database | PostgreSQL 19.0 |
+| Frontend runtime and build | Node.js 26.15.0, npm 11.21.3, React and React DOM 19.3.1, TypeScript 7.0.2, Vite 8.4.2 |
+| Frontend types | @types/node 26.6.12, @types/react 19.3.3, @types/react-dom 19.3.0 |
+| Frontend tests | Vitest 5.1.2, React Testing Library 16.3.3, jsdom 31.2.0 |
 
 ### Agent tooling
 
