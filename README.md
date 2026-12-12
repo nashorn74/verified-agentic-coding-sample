@@ -14,6 +14,8 @@ Start PostgreSQL, the FastAPI backend, and the Vite frontend.
 docker compose up --build --wait
 ```
 
+After changing `frontend/package.json`, `frontend/package-lock.json`, or `backend/requirements.txt`, run `docker compose up --build --wait` again to rebuild the images with the updated dependencies before running tests.
+
 Open [the health page](http://localhost:5173). To query the backend directly, run `curl --fail http://localhost:8000/api/health`.
 
 To run a second checkout alongside the first, set `BACKEND_PORT` and `FRONTEND_PORT` in the second checkout's `.env` to unused ports and use those ports in the URLs above. If the checkouts have the same directory name, also set a distinct `COMPOSE_PROJECT_NAME` in the second checkout.
