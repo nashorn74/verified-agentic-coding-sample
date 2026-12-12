@@ -9,6 +9,42 @@ permissions:
   contents: read
 
 jobs:
+  decisions:
+    name: Decisions record
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require decisions for application changes
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          app_changed=false
+          decisions_changed=false
+          git diff --name-status --no-renames -z "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/pr-changes"
+          while IFS= read -r -d '' status && IFS= read -r -d '' path; do
+            case "$path" in
+              backend/*|frontend/*) app_changed=true ;;
+              reviews/*/decisions.md)
+                if [[ "$status" == A || "$status" == M ]]; then
+                  decisions_changed=true
+                fi
+                ;;
+            esac
+          done < "$RUNNER_TEMP/pr-changes"
+
+          # A changed record shows that a decision record was written. It cannot verify the decisions are right.
+          if [[ "$app_changed" == true && "$decisions_changed" == false ]]; then
+            echo '::error::Changes under backend/ or frontend/ require an added or modified reviews/<unit>/decisions.md in this pull request.'
+            exit 1
+          fi
+          echo 'Pull request decisions check passed.'
+
   backend:
     name: Backend
     runs-on: ubuntu-24.04
@@ -41,8 +77,8 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Apply migrations
         run: python -m alembic upgrade head
-      - name: Run pytest
-        run: python -m pytest
+      - name: Run backend suite including booking concurrency
+        run: python -m pytest -vv
 
   frontend:
     name: Frontend

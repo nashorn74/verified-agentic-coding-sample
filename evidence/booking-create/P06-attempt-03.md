@@ -47,7 +47,7 @@ $ git rev-parse HEAD
 `````
 $ git log --format='%H%n%an <%ae>%n%s%n%b%n====' 7d7fafc..HEAD
 7f56c8bbc20ffea964dee7eef9618cc3aaeb4d44
-Kumho Jeong <nashorn74@gmail.com>
+Kumho Jeong <[email redacted]>
 evidence(booking): P05 attempt 3 run record
 Role: builder
 Agent: Codex (GPT-6)
@@ -56,7 +56,7 @@ Record: evidence/booking-create/P05-attempt-03.md
 
 ====
 9f058f35df57927544228ba54cf6987acb49d203
-Kumho Jeong <nashorn74@gmail.com>
+Kumho Jeong <[email redacted]>
 docs(spec): add a resource ordering example
 Role: builder
 Agent: Codex (GPT-6)
@@ -66,7 +66,7 @@ Record: evidence/booking-create/P05-attempt-03.md
 
 ====
 cf4d932e620703f5532607595e699f2cf5480080
-Kumho Jeong <nashorn74@gmail.com>
+Kumho Jeong <[email redacted]>
 decision(spec): resolve spec review round 2
 Role: developer
 Agent: none

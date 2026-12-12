@@ -11,7 +11,8 @@
     "jsx": "react-jsx",
     "strict": true,
     "types": [
-      "node"
+      "node",
+      "vite/client"
     ],
     "skipLibCheck": true
   },
