@@ -299,3 +299,37 @@ revision before the pull request is merged.
 The spec review stops after round 3 if it confirms SPEC-015 resolved and
 finds nothing new. Round 3 checks only this change, so a further round
 would add cost without new information.
+
+## Round 3
+
+- Review: reviews/booking-create/spec-round-3.md
+- Reviewed commit: 7f56c8b
+- Result: SPEC-015 resolved. The new row matches the decision text, and it
+  fails an API that returns insertion order, ID order, or name order
+  without the ID tie-break. One new finding.
+
+### SPEC-016: The ordering example inserts resources that already exist
+
+- Validity: valid
+- Action: fix-now (documentation only)
+- Evidence: reviews/booking-create/spec-round-3.md. The row added for
+  SPEC-015 inserts `room-b` and `room-a`, but the API fixture (spec line
+  68) and the migration (spec line 13) already provide them. Inserting them
+  again would fail on a duplicate ID.
+- Reason: The fixture wording in the SPEC-015 decision, which I wrote, was
+  incomplete. The fix states that this example starts with no resources:
+  in the row's first cell, replace "In a test database, insert resources"
+  with "In a test database with no resources, insert resources". Nothing
+  else changes.
+- Verified by: Spec round 4 review, which is also the reviewer's approval
+  for merge.
+
+### Stopping decision
+
+Round 4 is a confirmation round. It checks only the SPEC-016 change and
+gives the reviewer's approval for merge. It reports a new finding only if
+this exact change introduced one. The pull request is merged only after
+the reviewer's round 4 comment says "Approved for merge".
+
+The case-sensitivity gap that round 3 noted outside its findings existed
+before this change and is not acted on.
