@@ -104,3 +104,27 @@
 The repair loop stops after this documentation fix. The remaining finding
 is resolved by documentation, and a further Compose change would add risk
 to a starter project without changing what readers can do.
+
+## Round 3
+
+- Update: I decided to run a round 3 review after all, because the builder
+  verified the README note only by reading the build configuration, and the
+  backend part of the note had not been run.
+- Review: reviews/starter/round-3.md
+- Reviewed commit: 6e89304
+- Result: STARTER-006 resolved. The backend part of the note was confirmed
+  by running it. No new findings.
+
+### Observation: new top-level frontend files are not covered by the note
+
+- Raised by the reviewer as an observation, not a finding.
+- Action: dismiss
+- Reason: Adding new top-level files to the frontend is rare in this book's
+  workflow, and covering every case would turn the README note into a
+  manual on Docker bind mounts. The note covers the cases readers will
+  meet: dependency changes.
+
+### Final decision
+
+Stop here and merge. All fix-now findings are resolved and verified by
+running them; STARTER-003 stays deferred.

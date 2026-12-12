@@ -71,5 +71,5 @@ The developer fills in the tool, version, and model for each entry.
 
 | Entry | Tool | Version | Model |
 | --- | --- | --- | --- |
-| 1 | `<tool>` | `<version>` | `<model>` |
-| 2 | `<tool>` | `<version>` | `<model>` |
+| 1(builder) | Codex | 0.177.3 | GPT-6.2 Sol |
+| 2(reviewer) | Claude Code | 2.1.346 | Claude Opus 5.5 |
