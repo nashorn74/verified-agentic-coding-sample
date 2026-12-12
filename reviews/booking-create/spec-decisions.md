@@ -267,3 +267,35 @@ spec states one behavior and no longer refers to options.
 The builder revises the spec from these decisions in one commit. Because
 twelve findings change the spec, a narrow round 2 review checks the
 revision before the pull request is merged.
+
+
+## Round 2
+
+- Review: reviews/booking-create/spec-round-2.md
+- Reviewed commit: 14883ed (spec last changed in 38a9907)
+- Result: all 12 fix-now findings resolved. All nine OQ answers are in the
+  spec. SPEC-009 and SPEC-010 caused no change. One new finding.
+
+### SPEC-015: The revision removed the only setup that tests resource ordering
+
+- Validity: valid
+- Action: fix-now (documentation only)
+- Evidence: reviews/booking-create/spec-round-2.md. The draft example
+  "Seed rooms in order Room B then Room A" was dropped when the screen
+  example was rewritten for SPEC-011 and SPEC-014. The seeded IDs and names
+  sort the same way, so an API that returns insertion or ID order passes
+  every example.
+- Reason: The ordering rule at spec line 27 needs a check that can fail.
+  The builder adds one API example whose insertion order, ID order and name
+  order all differ, with a tie on name so the ID tie-break is tested too:
+
+  | In a test database, insert resources `room-b` (Room B), `room-z` (Lobby), `room-a` (Room A), and `room-y` (Lobby) in that order. GET `/api/resources`. | `200` with resources in the order `room-y` (Lobby), `room-z` (Lobby), `room-a` (Room A), `room-b` (Room B): by name, then by ID for equal names. |
+
+  No other spec text changes.
+- Verified by: Spec round 3 review.
+
+### Stopping decision
+
+The spec review stops after round 3 if it confirms SPEC-015 resolved and
+finds nothing new. Round 3 checks only this change, so a further round
+would add cost without new information.
