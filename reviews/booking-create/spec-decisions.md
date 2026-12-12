@@ -357,3 +357,49 @@ before this change and is not acted on.
   valid body sent as `text/plain`, and one sent with no Content-Type, each
   return `400 invalid_request` and create no booking.
 - Verified by: PR3 implementation review.
+
+
+### IQ-02: Book after an unconfirmed POST
+
+- Raised by: builder, P08, before the frontend was changed.
+- Question: After a POST whose result is unconfirmed (transport failure or
+  unrecognized error), does **Book** stay enabled because the list already
+  loaded, or stay disabled until **Refresh bookings** succeeds? Does a
+  successful refresh clear the warning and hide the refresh action?
+- Decision: **Book** stays disabled from the unconfirmed result until
+  **Refresh bookings** succeeds. A successful refresh shows the refreshed
+  list, removes the unconfirmed-booking message and the **Refresh bookings**
+  action, and enables **Book** again. The Start and End inputs keep their
+  values throughout. A failed refresh shows the bookings load error with
+  **Retry**, and **Book** stays disabled until a refresh or retry succeeds.
+- Reason: Until the list is re-read, the caller cannot know whether the
+  first POST created a booking. Keeping **Book** disabled prevents a second
+  submission of the same booking, which matches the spec's rule that a POST
+  is never retried automatically.
+- Spec change: The builder adds this behavior to step 5 of the booking
+  screen, with one example: an unconfirmed POST leaves **Book** disabled; a
+  successful **Refresh bookings** then hides the message and the action and
+  enables **Book**, with the inputs unchanged.
+- Verified by: PR3 implementation review.
+
+### IQ-03: Messages when the caller switches resources
+
+- Raised by: builder, P08, before the frontend was changed.
+- Question: When the caller selects another resource, are the previous
+  resource's create message and **Refresh bookings** action cleared along
+  with the inputs and the booking list?
+- Decision: Yes. Selecting a resource also removes any create message
+  ("Booking created.", a create error, or the unconfirmed-booking message)
+  and the **Refresh bookings** action from the previous resource. **Book**
+  then follows the normal rule for the newly selected resource. Returning
+  to the earlier resource loads its list again, and the list shows whether
+  the unconfirmed booking exists.
+- Reason: A message about one resource shown next to another resource's
+  list would mislead the caller. The duplicate-submission risk from IQ-02
+  applies only to the resource whose POST was unconfirmed, and reloading
+  that resource's list resolves it.
+- Spec change: The builder adds this to step 2 of the booking screen, with
+  one example: after an unconfirmed POST on Room A, selecting Room B shows
+  no message and no **Refresh bookings** action, and **Book** is enabled
+  once Room B's list loads.
+- Verified by: PR3 implementation review.
