@@ -53,7 +53,7 @@ Keep secrets and personal data out of the repository. Configuration comes from e
 
 ### Dependency versions
 
-The versions below were verified in the starter containers. The full Python package set is pinned in `backend/requirements.txt`, and the frontend packages are locked in `frontend/package-lock.json`. Compose pins the three base images by digest.
+The versions below were verified in the starter containers. The full Python package set is pinned in `backend/requirements.txt`, and the frontend packages are locked in `frontend/package-lock.json`. `compose.yaml` pins the PostgreSQL image by digest. `backend/Dockerfile` and `frontend/Dockerfile` pin the Python and Node base images by digest.
 
 | Area | Installed versions |
 | --- | --- |
