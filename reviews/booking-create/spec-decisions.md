@@ -333,3 +333,27 @@ the reviewer's round 4 comment says "Approved for merge".
 
 The case-sensitivity gap that round 3 noted outside its findings existed
 before this change and is not acted on.
+
+
+## Implementation questions
+
+### IQ-01: Content-Type on POST
+
+- Raised by: builder, P07, before implementation started.
+- Question: The spec says a create request has `Content-Type:
+  application/json`, but does not say what happens to a valid JSON object
+  sent with no `Content-Type` or with another media type such as
+  `text/plain`.
+- Decision: Reject it with `400 invalid_request`. The media type must be
+  `application/json`, compared case-insensitively, with any parameters
+  allowed (for example `application/json; charset=utf-8`). The check is the
+  first part of step 3 in the validation order, before the body is parsed:
+  caller header, resource exists, then Content-Type and body shape.
+- Reason: The screen always sends JSON, so this adds no new error code,
+  status or screen message. Rejecting keeps the contract strict and matches
+  the spec's statement that a create request is JSON.
+- Spec change: The builder adds this rule to the error table and the
+  validation order in docs/specs/booking-create.md, with one example: a
+  valid body sent as `text/plain`, and one sent with no Content-Type, each
+  return `400 invalid_request` and create no booking.
+- Verified by: PR3 implementation review.
