@@ -82,3 +82,45 @@ Round 2 checks it.
   does not prove it impossible. If the test ever fails intermittently in
   CI, treat it as a real race, not as flakiness.
 - Verified by: Round 2 review.
+
+
+## Round 2
+
+- Review: reviews/booking-create/round-2.md
+- Reviewed commit: e970233 (application code, tests and CI identical to
+  65f001f; the reviewer's merge brought in decision commit 021bf61)
+- Result: BOOKING-001 resolved, verified by running the test against the
+  pre-fix handler (fails) and the fixed handler (passes), and by the
+  round 1 curl command (now 400). CI runs the feature's tests, including
+  REQ-05, against PostgreSQL. The decisions-record check looks at the pull
+  request's own changed files. The P07 record shows the REQ-05 test failing
+  with the overlap constraint removed, as SPEC-001 requires. No new
+  findings, nothing raised earlier. Status: "Approved for merge."
+
+### Reviewer observations (not findings)
+
+- `main` has no branch protection, so a failing CI check does not block a
+  merge. Out of scope for this feature. Revisit when the repository
+  settings are configured for the book.
+- The decisions-record check accepts any unit's decisions.md, not only the
+  one for the unit that changed. Accepted: the check shows that a decision
+  record was written in the pull request, as its workflow comment states.
+  Matching files to units would add rules without changing what the check
+  can prove.
+
+### Stopping decision
+
+The repair loop stops after round 2. The only finding is resolved and
+covered by a regular test, the reviewer approved the merge, and neither
+observation is a defect in this feature. Another round would review
+unchanged code.
+
+### Summary for the feature
+
+| Round | Findings | Valid | Invalid | Fixed |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 0 | 1 |
+| 2 | 0 | 0 | 0 | 0 |
+
+The implementation review produced no wrong findings. The wrong finding in
+this feature's history is SPEC-009 in the specification review.
