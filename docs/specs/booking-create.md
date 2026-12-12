@@ -36,7 +36,7 @@ Two valid ranges for the same resource overlap precisely when each starts before
 
 ### Error contract and screen messages
 
-API errors listed below use the body `{"error":{"code":"<code>"}}`. A rejected POST leaves persisted bookings unchanged. POST reports only the first failure, checking the caller header, resource existence, body shape, start validity, end validity, time range, and overlap in that order. Unknown JSON fields are ignored.
+API errors listed below use the body `{"error":{"code":"<code>"}}`. A rejected POST leaves persisted bookings unchanged. POST reports only the first failure, checking the caller header, resource existence, `Content-Type` before parsing the body, body shape, start validity, end validity, time range, and overlap in that order. Unknown JSON fields are ignored.
 
 | Condition | HTTP status and code | Screen message |
 | --- | --- | --- |
@@ -44,6 +44,7 @@ API errors listed below use the body `{"error":{"code":"<code>"}}`. A rejected P
 | POST supplies no `X-User-Id` header or a single empty or whitespace-only value | `400 missing_user_id` | “No booking user was provided.” |
 | POST supplies a single nonblank `X-User-Id` value that does not exactly match a seeded ID, using case-sensitive comparison without trimming | `400 unknown_user_id` | “The booking user is unknown.” |
 | The resource ID in the bookings GET or POST does not exist | `404 resource_not_found` | “This resource is no longer available.” |
+| POST has no `Content-Type` or its media type is other than `application/json`. The media type is compared case-insensitively and any parameters are allowed. | `400 invalid_request` | “The booking request is invalid.” |
 | POST body is unreadable JSON, is not a JSON object, or lacks a string value for either required field. Missing, null, and other non-string field values fall here. | `400 invalid_request` | “The booking request is invalid.” |
 | The `start_at` string is empty or fails the time grammar or range | `422 invalid_start_at` | “Enter a valid start date and time.” |
 | The `end_at` string is empty or fails the time grammar or range | `422 invalid_end_at` | “Enter a valid end date and time.” |
@@ -97,6 +98,7 @@ Run screen examples in Vitest with `fetch` stubbed, as in the starter's `App.tes
 
 | Input or action | Expected result |
 | --- | --- |
+| POST a valid body as `text/plain`, then send it with no `Content-Type`, with a valid caller and resource in both requests. | Each returns `400 invalid_request` and creates no booking. |
 | POST `{"end_at":"2027-01-15T11:00:00Z"}` with a valid caller and resource. Separately try a `null` start, then a numeric start, then an empty start string. | Missing, null, and numeric starts return `400 invalid_request`. The empty string returns `422 invalid_start_at`. |
 | POST to `room-missing` with no caller and a malformed body. Repeat with `X-User-Id: user-1`, then repeat with that header and a valid resource. Separately POST a valid range with an extra JSON field, and send both GETs with `X-User-Id: unknown`. | The first three requests return `400 missing_user_id`, `404 resource_not_found`, and `400 invalid_request`, respectively. The extra field is ignored and the valid POST returns `201`. Both GETs return `200` and ignore the header. |
 | Independently POST each of these `start_at` strings with `end_at` set to `2027-01-15T11:00:00Z` on an empty resource: `2027-01-15T10:00:00z`, `2027-01-15t10:00:00Z`, `2027-01-15T10:00:00-00:00`, `2027-01-15T10:00:60Z`, `2027-01-15T10:00:00.001Z`, `1999-01-15T10:00:00Z`, and `2027-01-15T10:00:00`. | Every request returns `422 invalid_start_at` and creates no booking. In a separate request with a valid start, using `2027-01-15T11:00:00.001Z` as `end_at` returns `422 invalid_end_at`. |
