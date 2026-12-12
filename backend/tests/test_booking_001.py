@@ -1,4 +1,4 @@
-"""Opt-in API evidence for BOOKING-001. Run this file explicitly with pytest."""
+"""API regression tests for BOOKING-001."""
 
 import traceback
 
